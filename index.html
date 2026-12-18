@@ -14,6 +14,22 @@ html,body { margin:0; height:100%; overflow:hidden; background:#cfe3f1; font-fam
 #navpanel { position:fixed; right:0; top:0; height:100%; width:38%; background:linear-gradient(#f3f7fa,#e2ebf2); display:none; flex-direction:column; border-left:4px solid var(--blue); }
 body.duo #stage { width:62%; }
 body.duo #navpanel { display:flex; }
+#navbtns .pan { display:none; grid-column:span 2; background:#b3261e; color:#fff; }
+body.esc #navbtns .pan { display:block; }
+body.esc #navbtns .lift { display:none; }
+#ta { display:none; }
+body.touch.esc #ta { display:flex; }
+#par.alarm { background:#b3261e !important; color:#fff !important; animation:pulse .4s infinite alternate; }
+@keyframes pulse { to { transform:scale(1.08); } }
+.btn.red { background:#b3261e; color:#fff; }
+.card.esc .pic { background:linear-gradient(#2a0d12,#5a1620) !important; }
+.card.esc .moon { color:#ff5a4a; }
+body.bigmap:not(.duo) #navpanel { display:flex; width:44%; top:8%; height:84%; right:1.5%; border:4px solid var(--blue); border-radius:18px; background:rgba(236,243,248,.94); box-shadow:0 12px 40px rgba(0,0,0,.35); z-index:6; }
+body.bigmap:not(.duo) #navpanel p, body.bigmap:not(.duo) #navbtns { display:none; }
+body.bigmap:not(.duo) #navpanel #map { margin-bottom:12px; }
+body.bigmap #mini { display:none !important; }
+#mapkey { display:block; margin:0 16px 8px; font-size:13px; font-weight:800; color:#14212e; }
+@media (max-aspect-ratio: 1/1) { body.duo #stage { width:100%; height:56%; } body.duo #navpanel { width:100%; top:56%; height:44%; border-left:0; border-top:4px solid var(--blue); } body.duo #navpanel p { display:none; } body.bigmap:not(.duo) #navpanel { width:94%; right:3%; top:30%; height:62%; } }
 #navpanel h3 { margin:12px 16px 4px; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
 #navpanel p { margin:0 16px 8px; font-size:13px; color:#4b5d6c; }
 #map { flex:1; margin:0 12px; border-radius:14px; background:#1c2733; cursor:crosshair; min-height:0; }
@@ -88,7 +104,7 @@ kbd { background:#eef3f7; border:1px solid #c9d5df; border-bottom-width:3px; bor
 #touch { position:fixed; inset:0; z-index:3; display:none; pointer-events:none; }
 body.touch.playing #touch { display:block; }
 #touch .tb { position:absolute; bottom:24px; width:86px; height:86px; border-radius:50%; background:rgba(255,255,255,.55); border:3px solid #fff; pointer-events:auto; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; color:var(--ink); }
-#tl { left:20px; } #tr { left:124px; } #tg { right:20px; width:110px !important; height:110px !important; background:rgba(255,210,63,.75) !important; } #tb2 { right:144px; }
+#tl { left:20px; } #tr { left:124px; } #tg { right:20px; width:110px !important; height:110px !important; background:rgba(255,210,63,.75) !important; } #tb2 { right:144px; } #ta { right:20px; bottom:150px !important; background:rgba(179,38,30,.8) !important; color:#fff; }
 #opts { position:fixed; right:12px; top:12px; z-index:6; display:flex; gap:8px; }
 #opts button { font-family:inherit; font-weight:800; font-size:13px; padding:8px 12px; border-radius:10px; border:0; background:rgba(255,255,255,.85); cursor:pointer; }
 body.playing #opts { top:auto; bottom:12px; right:auto; left:12px; }
@@ -159,18 +175,19 @@ body.duo.playing #opts { left:12px; }
 </div>
 <div id="navpanel">
   <h3>Navigator</h3>
+  <div id="mapkey"></div>
   <p>Only you can see the map. Click it to ping a spot, click blue doors to hold them open, and shout the turns. Remember: the driver can't see the map!</p>
   <canvas id="map"></canvas>
-  <div id="navbtns"><button data-c="left">⟵ LEFT</button><button data-c="straight">STRAIGHT</button><button data-c="right">RIGHT ⟶</button><button class="stop" data-c="stop">STOP</button><button class="lift" data-c="lift">CALL THE LIFT</button></div>
+  <div id="navbtns"><button data-c="left">⟵ LEFT</button><button data-c="straight">STRAIGHT</button><button data-c="right">RIGHT ⟶</button><button class="stop" data-c="stop">STOP</button><button class="lift" data-c="lift">CALL THE LIFT</button><button class="pan" data-c="bedpan">THROW BEDPAN</button></div>
 </div>
-<div id="touch"><div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div><div class="tb" id="tb2">BRAKE</div><div class="tb" id="tg">PUSH</div></div>
-<div id="opts"><button id="bSound">Sound on</button><button id="bVoice">Voice on</button><button id="bPause" style="display:none">Pause</button></div>
+<div id="touch"><div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div><div class="tb" id="tb2">BRAKE</div><div class="tb" id="tg">PUSH</div><div class="tb" id="ta">BEDPAN</div></div>
+<div id="opts"><button id="bSound">Sound on</button><button id="bVoice">Voice on</button><button id="bMap" style="display:none">Map (Tab)</button><button id="bPause" style="display:none">Pause</button></div>
 
 <div class="screen" id="loading"><div>Building the hospital…</div><div class="bar"><i></i></div></div>
 <div class="screen" id="title">
   <div class="logo"><div class="l1">LEFT!</div><div class="l2">No, MY left!</div></div>
   <div class="tag">You're the porter. The patient can't walk. The nurse can't tell left from right. The X-ray department closes in four minutes.</div>
-  <div class="btns"><button class="btn" id="b1p">1 Player</button><button class="btn blue" id="b2p">2 Players, same screen</button><button class="btn ghost" id="bshift">Night shift</button><button class="btn ghost" id="bhow">How to play</button><button class="btn ghost" id="btest">Test mode</button></div>
+  <div class="btns"><button class="btn" id="b1p">1 Player</button><button class="btn blue" id="b2p">2 Players, same screen</button><button class="btn red" id="besc">Escape with friends</button><button class="btn ghost" id="bshift">Night shift</button><button class="btn ghost" id="bhow">How to play</button><button class="btn ghost" id="btest">Test mode</button></div>
 </div>
 <div class="screen" id="levels"><div class="btns" style="margin-bottom:18px"><button class="btn ghost small" id="bback">Back</button></div><div class="cards" id="cards"></div></div>
 <div class="screen" id="how"><div class="panel"><h2>How to play</h2>
