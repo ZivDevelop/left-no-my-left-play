@@ -14,6 +14,13 @@ html,body { margin:0; height:100%; overflow:hidden; background:#cfe3f1; font-fam
 #navpanel { position:fixed; right:0; top:0; height:100%; width:38%; background:linear-gradient(#f3f7fa,#e2ebf2); display:none; flex-direction:column; border-left:4px solid var(--blue); }
 body.duo #stage { width:62%; }
 body.duo #navpanel { display:flex; }
+#navbtns .r2 { grid-column:span 1; }
+#ouch small { margin-left:4px; }
+#ouch.hurt { background:#b3261e !important; color:#fff !important; }
+#call .arr { width:.8em; height:.8em; display:inline-block; }
+#call.small { font-size:min(10vw,90px); }
+#twistNote { display:none; margin:0 16px 8px; padding:8px 10px; border-radius:10px; background:#ffd23f; color:#14212e; font-weight:800; font-size:13px; }
+#twistNote.on { display:block; }
 #navbtns .pan { display:none; grid-column:span 2; background:#b3261e; color:#fff; }
 body.esc #navbtns .pan { display:block; }
 body.esc #navbtns .lift { display:none; }
@@ -33,11 +40,14 @@ body.bigmap #mini { display:none !important; }
 #navpanel h3 { margin:12px 16px 4px; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
 #navpanel p { margin:0 16px 8px; font-size:13px; color:#4b5d6c; }
 #map { flex:1; margin:0 12px; border-radius:14px; background:#1c2733; cursor:crosshair; min-height:0; }
-#navbtns { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:12px; }
-#navbtns button { font:800 16px inherit; font-family:inherit; padding:14px 4px; border-radius:12px; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 3px 0 #073d74; }
+#navbtns { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; padding:10px; }
+#navbtns button { font:800 13px inherit; font-family:inherit; padding:11px 2px; line-height:1.1; border-radius:12px; border:0; background:var(--blue); color:#fff; cursor:pointer; box-shadow:0 3px 0 #073d74; }
 #navbtns button:active { transform:translateY(2px); box-shadow:0 1px 0 #073d74; }
 #navbtns button.stop { background:var(--red); box-shadow:0 3px 0 #96241d; }
-#navbtns button.lift { background:#5b6b78; box-shadow:0 3px 0 #38444e; grid-column:span 4; font-size:14px; }
+#navbtns button.lift { background:#5b6b78; box-shadow:0 3px 0 #38444e; grid-column:span 2; font-size:13px; }
+#navbtns button.soft { background:#4f86c0; }
+#navbtns button.hard { background:#073d74; }
+#navbtns button.slow { background:#c98a12; box-shadow:0 3px 0 #8a5d08; }
 .hud { position:absolute; pointer-events:none; }
 #top { left:50%; top:12px; transform:translateX(-50%); display:flex; gap:14px; align-items:center; }
 .pill { background:rgba(255,255,255,.92); border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; box-shadow:0 4px 14px rgba(10,40,70,.18); white-space:nowrap; }
@@ -161,7 +171,7 @@ body.duo.playing #opts { left:12px; }
 <body>
 <div id="stage">
   <canvas id="c"></canvas>
-  <div class="hud" id="top" style="display:none"><div class="pill dest" id="dest">TO X-RAY</div><div class="pill" id="timer">0.0<small id="par">par 20s</small></div><div class="pill chaos" id="chaos">0<small>chaos</small></div><div class="pill test" id="testPill" style="display:none">TEST</div><div class="pill combo" id="combo" style="display:none"></div></div>
+  <div class="hud" id="top" style="display:none"><div class="pill dest" id="dest">TO X-RAY</div><div class="pill" id="timer">0.0<small id="par">par 20s</small></div><div class="pill" id="ouch" style="display:none">0<small>ouch</small></div><div class="pill chaos" id="chaos">0<small>chaos</small></div><div class="pill test" id="testPill" style="display:none">TEST</div><div class="pill combo" id="combo" style="display:none"></div></div>
 <div class="hud" id="pops"></div><div class="hud" id="addT"></div>
   <div class="hud" id="guide" style="display:none"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#fff"/><path d="M27 8 L41 34 L27 27 L13 34 Z" fill="#0a5cad"/></svg></div>
   <div class="hud" id="nurse" style="display:none"><canvas id="portrait" width="224" height="224"></canvas><div id="nurseSay"><b>Nurse Dot</b><span></span></div></div>
@@ -176,9 +186,10 @@ body.duo.playing #opts { left:12px; }
 <div id="navpanel">
   <h3>Navigator</h3>
   <div id="mapkey"></div>
-  <p>Only you can see the map. Click it to ping a spot, click blue doors to hold them open, and shout the turns. Remember: the driver can't see the map!</p>
+  <div id="twistNote"></div>
+  <p id="navhelp">Only you can see the map. The driver sees nothing but the corridor. LEFT and RIGHT mean the next corridor, HARD means the next doorway, BEAR is a gentle drift. Click blue doors to hold them open.</p>
   <canvas id="map"></canvas>
-  <div id="navbtns"><button data-c="left">⟵ LEFT</button><button data-c="straight">STRAIGHT</button><button data-c="right">RIGHT ⟶</button><button class="stop" data-c="stop">STOP</button><button class="lift" data-c="lift">CALL THE LIFT</button><button class="pan" data-c="bedpan">THROW BEDPAN</button></div>
+  <div id="navbtns"><button class="hard" data-c="hardleft">HARD<br>LEFT</button><button data-c="left">LEFT</button><button class="soft" data-c="slightleft">BEAR<br>LEFT</button><button data-c="straight">STRAIGHT</button><button class="soft" data-c="slightright">BEAR<br>RIGHT</button><button data-c="right">RIGHT</button><button class="hard" data-c="hardright">HARD<br>RIGHT</button><button class="soft" data-c="uturn">U-TURN</button><button class="slow" data-c="slow">SLOW</button><button class="stop" data-c="stop">STOP</button><button class="lift" data-c="lift">CALL THE LIFT</button><button class="pan" data-c="bedpan">BEDPAN</button></div>
 </div>
 <div id="touch"><div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div><div class="tb" id="tb2">BRAKE</div><div class="tb" id="tg">PUSH</div><div class="tb" id="ta">BEDPAN</div></div>
 <div id="opts"><button id="bSound">Sound on</button><button id="bVoice">Voice on</button><button id="bMap" style="display:none">Map (Tab)</button><button id="bPause" style="display:none">Pause</button></div>
@@ -187,13 +198,14 @@ body.duo.playing #opts { left:12px; }
 <div class="screen" id="title">
   <div class="logo"><div class="l1">LEFT!</div><div class="l2">No, MY left!</div></div>
   <div class="tag">You're the porter. The patient can't walk. The nurse can't tell left from right. The X-ray department closes in four minutes.</div>
-  <div class="btns"><button class="btn" id="b1p">1 Player</button><button class="btn blue" id="b2p">2 Players, same screen</button><button class="btn red" id="besc">Escape with friends</button><button class="btn ghost" id="bshift">Night shift</button><button class="btn ghost" id="bhow">How to play</button><button class="btn ghost" id="btest">Test mode</button></div>
+  <div class="btns"><button class="btn" id="b1p">1 Player</button><button class="btn blue" id="b2p">2 Players, same screen</button><button class="btn blue" id="bnav">1 Player: you navigate</button><button class="btn red" id="besc">Escape with friends</button><button class="btn ghost" id="bshift">Night shift</button><button class="btn ghost" id="bhow">How to play</button><button class="btn ghost" id="btest">Test mode</button></div>
 </div>
 <div class="screen" id="levels"><div class="btns" style="margin-bottom:18px"><button class="btn ghost small" id="bback">Back</button></div><div class="cards" id="cards"></div></div>
 <div class="screen" id="how"><div class="panel"><h2>How to play</h2>
   <p>Push the bed to the right department before the patient's appointment runs out. Through the doors, round the visitors, into the lift.</p>
   <div class="keys"><div><h5>Driver</h5><kbd>W</kbd> push · <kbd>S</kbd> brake and back up<br><kbd>A</kbd> <kbd>D</kbd> steer · <kbd>Shift</kbd> run<br>Arrow keys and a gamepad work too.<br><kbd>Esc</kbd> pause</div>
-  <div><h5>Navigator</h5>In 2 players, the second player gets the map on the right side of the screen. Ping turns, hold doors and call the lift. In 1 player, Nurse Dot does it for you. Mostly correctly.</div></div>
+  <div><h5>Navigator</h5>The driver never sees a map. Only the navigator does. Call the turns with the buttons or keys 1 to 0: <kbd>1</kbd> hard left (into the next doorway), <kbd>2</kbd> left (the next corridor), <kbd>3</kbd> bear left, <kbd>4</kbd> straight, <kbd>5</kbd> bear right, <kbd>6</kbd> right, <kbd>7</kbd> hard right, <kbd>8</kbd> U-turn, <kbd>9</kbd> slow, <kbd>0</kbd> stop, <kbd>L</kbd> lift. In 1 player, Nurse Dot navigates for you. Mostly correctly. Or pick "you navigate" and the porter drives exactly what you call.</div></div>
+  <p style="font-size:14px;color:#4b5d6c">Every crash fills the patient's ouch meter. At 100 they faint. Wet floors are slippery, closed corridors have barriers, and halfway there the department may move. Only the map shows where.</p>
   <p style="font-size:14px;color:#4b5d6c">Hit the double doors fast for a big entrance. Hit a wall fast and the patient goes flying. They always land on the bed. Mostly.</p>
   <button class="btn" id="bhowok">Got it</button></div></div>
 <div class="screen" id="intro"><div class="panel" id="introPanel"></div></div>
