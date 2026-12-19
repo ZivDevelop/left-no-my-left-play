@@ -35,6 +35,10 @@ body.bigmap:not(.duo) #navpanel { display:flex; width:44%; top:8%; height:84%; r
 body.bigmap:not(.duo) #navpanel p, body.bigmap:not(.duo) #navbtns { display:none; }
 body.bigmap:not(.duo) #navpanel #map { margin-bottom:12px; }
 body.bigmap #mini { display:none !important; }
+#fps { position:fixed; left:12px; bottom:52px; z-index:9; font:800 12px system-ui,sans-serif; color:#14212e; background:rgba(255,255,255,.85); padding:4px 8px; border-radius:8px; pointer-events:none; }
+#fps.ok { background:#ffd23f; } #fps.bad { background:#e8443a; color:#fff; }
+#gfxToast { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); z-index:9; background:rgba(20,33,46,.9); color:#fff; font:700 14px system-ui,sans-serif; padding:8px 14px; border-radius:10px; opacity:0; transition:opacity .3s; pointer-events:none; }
+#gfxToast.on { opacity:1; }
 #mapkey { display:block; margin:0 16px 8px; font-size:13px; font-weight:800; color:#14212e; }
 @media (max-aspect-ratio: 1/1) { body.duo #stage { width:100%; height:56%; } body.duo #navpanel { width:100%; top:56%; height:44%; border-left:0; border-top:4px solid var(--blue); } body.duo #navpanel p { display:none; } body.bigmap:not(.duo) #navpanel { width:94%; right:3%; top:30%; height:62%; } }
 #navpanel h3 { margin:12px 16px 4px; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
@@ -183,6 +187,7 @@ body.duo.playing #opts { left:12px; }
   <div id="bubbles" class="hud" style="inset:0"></div>
   <div id="fade"></div>
 </div>
+<div id="fps"></div><div id="gfxToast"></div>
 <div id="navpanel">
   <h3>Navigator</h3>
   <div id="mapkey"></div>
@@ -192,7 +197,7 @@ body.duo.playing #opts { left:12px; }
   <div id="navbtns"><button class="hard" data-c="hardleft">HARD<br>LEFT</button><button data-c="left">LEFT</button><button class="soft" data-c="slightleft">BEAR<br>LEFT</button><button data-c="straight">STRAIGHT</button><button class="soft" data-c="slightright">BEAR<br>RIGHT</button><button data-c="right">RIGHT</button><button class="hard" data-c="hardright">HARD<br>RIGHT</button><button class="soft" data-c="uturn">U-TURN</button><button class="slow" data-c="slow">SLOW</button><button class="stop" data-c="stop">STOP</button><button class="lift" data-c="lift">CALL THE LIFT</button><button class="pan" data-c="bedpan">BEDPAN</button></div>
 </div>
 <div id="touch"><div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div><div class="tb" id="tb2">BRAKE</div><div class="tb" id="tg">PUSH</div><div class="tb" id="ta">BEDPAN</div></div>
-<div id="opts"><button id="bSound">Sound on</button><button id="bVoice">Voice on</button><button id="bMap" style="display:none">Map (Tab)</button><button id="bPause" style="display:none">Pause</button></div>
+<div id="opts"><button id="bSound">Sound on</button><button id="bVoice">Voice on</button><button id="bGfx">Graphics: Auto</button><button id="bFps">FPS on</button><button id="bMap" style="display:none">Map (Tab)</button><button id="bPause" style="display:none">Pause</button></div>
 
 <div class="screen" id="loading"><div>Building the hospital…</div><div class="bar"><i></i></div></div>
 <div class="screen" id="title">
